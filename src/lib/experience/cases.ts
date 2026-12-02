@@ -47,9 +47,9 @@ export const experienceCases: ExperienceCase[] = [
     client: text("ELECTROGUAYAS", "ELECTROGUAYAS"),
     location: text("Guayaquil · Central Térmica Trinitaria", "Guayaquil · Trinitaria Thermal Power Plant"),
     kind: "claim", equipment: "turbines", specialties: ["energy", "engineering", "interruption"],
-    summary: text("Daños en la unidad turbovapor y análisis de las consecuencias económicas de su paralización.", "Damage to the steam generating unit and assessment of the financial consequences of its shutdown."),
-    context: text("Esta ficha reúne los antecedentes del generador de Trinitaria referidos a 2001. La documentación describe inspecciones de devanados, aislamiento, bornes y elementos de sujeción, extracción del rotor y reparaciones especializadas. Las menciones de febrero y mayo se conservan como referencias de archivo sin afirmar que sean dos siniestros independientes. El expediente 078-99, relativo a 1998, se presenta por separado.", "This profile brings together Trinitaria generator records referring to 2001. The documentation describes inspection of windings, insulation, terminals and retaining components, rotor removal and specialist repairs. February and May references are retained without asserting that they represent two independent losses. File 078-99, concerning 1998, is presented separately."),
-    intervention: text("La intervención integra evaluación técnica de maquinaria y análisis del lucro cesante. Se mantienen separados el daño físico, el proceso de reparación y sus efectos sobre la operación. Las imágenes que acompañan esta ficha identifican el equipo y trabajos de mantenimiento posteriores; no se atribuyen al siniestro de 2001.", "The assignment combines technical machinery assessment and business interruption analysis. Physical damage, repairs and their operational effects are treated separately. The photographs identify the equipment and later maintenance work; they are not attributed to the 2001 loss."),
+    summary: text("Evaluación de daños en el generador eléctrico de la unidad de vapor y análisis de su paralización.", "Damage assessment of the steam unit’s electrical generator and analysis of its shutdown."),
+    context: text("La unidad TV-1 de Trinitaria reúne antecedentes del generador ABB referidos a 2001. La documentación describe devanados, aislamiento, bornes, elementos de sujeción y extracción del rotor del generador. Las referencias de febrero y mayo se presentan en una sola ficha; la unidad térmica de 1998 tiene un registro separado.", "Trinitaria unit TV-1 brings together ABB generator records referring to 2001. The documentation describes windings, insulation, terminals, retaining components and generator rotor removal. February and May references are presented in one profile; the 1998 thermal unit has a separate record."),
+    intervention: text("La intervención integra evaluación técnica del generador y análisis del lucro cesante, relacionando el daño físico, las reparaciones especializadas y los efectos de la indisponibilidad de la unidad sobre la generación.", "The assignment combines technical generator assessment and business interruption analysis, relating physical damage, specialist repairs and the effects of unit unavailability on generation."),
     scope: [
       text("Revisión de antecedentes técnicos de la unidad turbovapor y del generador.", "Review of technical records for the steam unit and generator."),
       text("Análisis de daños, reparación y recuperación operativa.", "Analysis of damage, repair and operational recovery."),
@@ -62,7 +62,7 @@ export const experienceCases: ExperienceCase[] = [
     ],
     settlement: 1947668.8,
     images: [
-      image("trinitaria-turbogenerator", text("Turbina de Trinitaria durante mantenimiento posterior. Referencia del equipo, no fotografía del siniestro de 2001.", "Trinitaria turbine during later maintenance. Equipment reference, not a photograph of the 2001 loss."), true, "CEYM / International Power Resources"),
+      image("trinitaria-turbogenerator", text("Rotor de la turbina de vapor de Trinitaria durante mantenimiento posterior · Referencia del equipo.", "Trinitaria steam turbine rotor during later maintenance · Equipment reference."), true, "CEYM / International Power Resources"),
       image("trinitaria-generator-rotor", text("Rotor del generador de Trinitaria · Registro de mantenimiento posterior.", "Trinitaria generator rotor · Later maintenance record."), true, "CEYM / International Power Resources"),
     ],
     evidence: text("Brochure corporativo · Resultado TV-1. Identificación fotográfica: archivo de fuentes de Trinitaria.", "Corporate brochure · TV-1 result. Photographic identification: Trinitaria source archive."),
@@ -84,12 +84,13 @@ export const experienceCases: ExperienceCase[] = [
     ],
     facts: [
       fact(text("Unidad", "Unit"), text("TG-4", "TG-4")),
+      fact(text("Generador según archivo", "Generator cited in the archive"), text("Brush · 36,4 MVA", "Brush · 36.4 MVA")),
       fact(text("Componentes", "Components"), text("Generador · Excitatriz · Rotor", "Generator · Exciter · Rotor")),
       fact(text("Referencia de encargo", "Assignment reference"), text("096-07", "096-07")),
     ],
     settlement: 1624063.03,
     images: [
-      image("tg4-unit", text("Identificación de la unidad TG-4 en el archivo técnico de la Central Gonzalo Zevallos. No muestra el daño del siniestro.", "Identification of the TG-4 unit in the Gonzalo Zevallos technical archive. It does not show the loss damage."), true, "Archivo técnico aportado · ELECTROGUAYAS"),
+      image("tg4-unit", text("Vista exterior de la unidad TG-4 · Central Gonzalo Zevallos.", "Exterior view of the TG-4 unit · Gonzalo Zevallos Power Plant."), true, "Archivo técnico aportado · ELECTROGUAYAS"),
     ],
     evidence: text("Brochure corporativo · Resultado TG-4. Antecedentes técnicos del encargo 096-07.", "Corporate brochure · TG-4 result. Technical records of assignment 096-07."),
     related: ["tg5", "tv1", "jaramijo"], sourceIds: ["P01:9", "P05:11", "P10:24", "D097", "M001:G-02", "M002:G-02", "M003:10", "N01:16-17"],
@@ -169,7 +170,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Tipo de carga", "Cargo type"), text("Turbina / equipo de generación", "Turbine / generating equipment")),
     ],
     images: [
-      ...series("cargo-unloading", 6, text("Turbina Siemens Westinghouse · Descarga y maniobras portuarias", "Siemens Westinghouse turbine · Discharge and port handling")),
+      ...series("cargo-unloading", 6, text("Turbina Siemens Westinghouse · Descarga y maniobras portuarias", "Siemens Westinghouse turbine · Discharge and port handling")).slice(1),
       ...series("cargo-shore", 3, text("Carga de proyecto · Traslado y operaciones en destino", "Project cargo · Transportation and destination operations")),
       ...series("cargo-assembly", 3, text("Equipo de generación · Seguimiento de montaje", "Generating equipment · Assembly monitoring")),
     ],
@@ -216,7 +217,7 @@ export const experienceCases: ExperienceCase[] = [
     kind: "claim", equipment: "boilers", specialties: ["energy", "engineering"],
     summary: text("Asistencia técnica en un siniestro de caldera y evaluación de daños en tubería de paredes de agua.", "Technical assistance on a boiler loss and assessment of waterwall tube damage."),
     context: text("La experiencia documentada en el brochure incluye el caldero generador de vapor de Termoesmeraldas. El registro fotográfico muestra componentes del hogar y daños en tubería de las paredes de agua, descritos en la fuente como aperturas tipo «boca de pez».", "The experience documented in the brochure includes the Termoesmeraldas steam generating boiler. The photographic record shows furnace components and waterwall tube damage, described in the source as fish-mouth openings."),
-    intervention: text("La asistencia técnica se centró en el examen de los daños del equipo y su documentación para el reclamo. La forma de la rotura constituye una evidencia a analizar junto con los antecedentes operativos y los informes disponibles; por sí sola no establece una causa única.", "Technical assistance focused on examination of equipment damage and its documentation for the claim. The fracture shape is evidence to be analysed alongside operating records and available reports; it does not establish a single cause on its own."),
+    intervention: text("La asistencia técnica se centró en el examen de los daños de la caldera y su documentación para el reclamo, relacionando la condición de la tubería con los antecedentes operativos y los informes técnicos de la instalación.", "Technical assistance focused on examination of boiler damage and its documentation for the claim, relating tube condition to operating records and the installation’s technical reports."),
     scope: [
       text("Inspección y registro de componentes de caldera.", "Inspection and recording of boiler components."),
       text("Evaluación de roturas y afectación de tubería en el hogar.", "Assessment of fractures and furnace tube damage."),
@@ -228,9 +229,9 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencia de encargo", "Assignment reference"), text("00086-11", "00086-11")),
     ],
     images: [
-      { src: "/images/services/boiler.webp", alt: text("Inspección de los sistemas de caldera.", "Inspection of boiler systems."), caption: text("Sistemas de caldera · Registro del archivo corporativo.", "Boiler systems · Corporate archive record.") },
       image("boiler-waterwall", text("Tubería de paredes de agua · Registro de inspección.", "Waterwall tubes · Inspection record.")),
       image("boiler-tube-inspection", text("Detalle interior de tubería · Archivo de evaluación técnica.", "Internal tube detail · Technical assessment archive.")),
+      { src: "/images/services/boiler.webp", alt: text("Sistemas de caldera y chimenea.", "Boiler systems and stack."), caption: text("Vista de los sistemas de caldera y chimenea · Referencia de instalación.", "View of boiler systems and stack · Installation reference."), contextual: true },
     ],
     evidence: text("Brochure corporativo · Caldero de Termoesmeraldas. Archivo de inspección de calderas.", "Corporate brochure · Termoesmeraldas boiler. Boiler inspection archive."),
     related: ["pump", "tv1", "jaramijo"], sourceIds: ["P01:12", "P10:26,35-39", "D068", "D097", "M001:C-04", "M002:C-04", "M003:20", "N01:13"],
@@ -240,10 +241,10 @@ export const experienceCases: ExperienceCase[] = [
     title: text("Bomba de alimentación · Trinitaria", "Boiler feed pump · Trinitaria"),
     client: text("ELECTROGUAYAS · CENTRAL TRINITARIA", "ELECTROGUAYAS · TRINITARIA POWER PLANT"),
     location: text("Guayaquil · Sistema de agua de alimentación a caldera", "Guayaquil · Boiler feedwater system"),
-    kind: "claim", equipment: "boilers", specialties: ["energy", "engineering"],
-    summary: text("Antecedente de evaluación de una bomba multietapa y de los componentes de su conjunto hidráulico y mecánico.", "Assessment record concerning a multistage pump and its hydraulic and mechanical components."),
+    kind: "claim", equipment: "pumps", specialties: ["energy", "engineering"],
+    summary: text("Evaluación de una bomba multietapa de agua de alimentación y de su conjunto hidráulico y mecánico.", "Assessment of a multistage boiler feed pump and its hydraulic and mechanical assembly."),
     context: text("El archivo identifica un encargo relativo a una bomba de agua de alimentación de la Central Trinitaria. Se trata de un equipo auxiliar crítico: aporta agua a presión al ciclo de vapor y su indisponibilidad afecta la operación de la unidad.", "The archive identifies an assignment concerning a boiler feed pump at Trinitaria Power Plant. This is a critical auxiliary: it supplies pressurised water to the steam cycle, and its unavailability affects unit operation."),
-    intervention: text("Los antecedentes recogen la revisión de impulsores, eje y elementos de equilibrio durante el análisis de reparación de la bomba Ingersoll-Dresser. La fotografía complementaria identifica el equipo en su instalación y corresponde a trabajos de mantenimiento de 2023, distintos del siniestro histórico.", "The records describe review of impellers, shaft and balancing components during repair analysis of the Ingersoll-Dresser pump. The accompanying photograph identifies the equipment in its installation during maintenance work in 2023, separate from the historical loss."),
+    intervention: text("Los antecedentes recogen la revisión de impulsores, eje y elementos de equilibrio durante el análisis de reparación de la bomba Ingersoll-Dresser, con atención a sus componentes hidráulicos y mecánicos.", "The records describe review of impellers, shaft and balancing components during repair analysis of the Ingersoll-Dresser pump, addressing its hydraulic and mechanical components."),
     scope: [
       text("Revisión técnica del equipo de alimentación al caldero.", "Technical review of the boiler feed pump."),
       text("Análisis de componentes hidráulicos, eje y sistema de equilibrio.", "Analysis of hydraulic components, shaft and balancing system."),
@@ -255,13 +256,9 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencia de encargo", "Assignment reference"), text("097-07", "097-07")),
     ],
     images: [
-      image("trinitaria-feed-pump", text("Bomba de agua de alimentación de Trinitaria durante trabajos de 2023. Referencia de la instalación, no del siniestro histórico.", "Trinitaria boiler feed pump during work in 2023. Installation reference, not a photograph of the historical loss."), true, "CELEC EP · ELECTROGUAYAS"),
+      image("trinitaria-feed-pump", text("Bomba de agua de alimentación de Trinitaria · Mantenimiento de 2023, imagen de referencia posterior al siniestro.", "Trinitaria boiler feed pump · Maintenance in 2023, a reference image taken after the historical loss."), true, "CELEC EP · ELECTROGUAYAS"),
     ],
     evidence: text("Archivo técnico de bombas de Trinitaria · Antecedente 097-07. Fotografía de referencia CELEC EP, 2023.", "Trinitaria pump technical archive · Reference 097-07. CELEC EP reference photograph, 2023."),
-    sections: [{
-      title: text("Referencias de 2006 y 2007", "References from 2006 and 2007"),
-      text: text("El encargo 097-07 se relaciona en el archivo con un informe de julio de 2006. También aparecen una propuesta de octubre de 2007 y una mención de noviembre de ese año, recogidas como registro C-03. Sin un expediente que permita distinguirlas, no se cuentan como un segundo siniestro. El sistema B de diciembre de 2000, identificado con el contrato 008-01, sí dispone de ficha independiente.", "Assignment 097-07 is linked in the archive to a July 2006 report. An October 2007 proposal and a November reference also appear under record C-03. Without a file establishing their separate identity, they are not counted as a second loss. System B in December 2000, identified by contract 008-01, has a separate profile."),
-    }],
     related: ["feedwaterSystem", "boiler", "tv1"], sourceIds: ["D017", "D020", "D021", "D027", "D071", "D083:C-02", "D097", "M001:C-02,C-03", "M002:C-02,C-03", "M003:18-19", "M004", "M005", "M006"],
   },
   {
@@ -285,10 +282,10 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencia de contratación", "Appointment reference"), text("28 de enero de 2014", "28 January 2014")),
     ],
     images: [
-      image("jaramijo-engine-maintenance", text("Motores de Jaramijó durante mantenimiento. Imagen contextual; no se identifica como fotografía de los siniestros de 2013 o 2014.", "Jaramijó engines during maintenance. Contextual image; not identified as a photograph of the 2013 or 2014 losses."), true, "CELEC EP"),
+      image("jaramijo-engine-maintenance", text("Motores de Jaramijó durante mantenimiento posterior · Referencia de la instalación, no del motor 5 siniestrado.", "Jaramijó engines during later maintenance · Installation reference, not a photograph of the damaged engine 5."), true, "CELEC EP"),
       image("jaramijo-engine-room", text("Motor Hyundai en la casa de máquinas de Jaramijó · Referencia de instalación.", "Hyundai engine in the Jaramijó engine room · Installation reference."), true, "CEYM"),
     ],
-    evidence: text("Inventario y trazabilidad M-02; notas de contratación y memorando. Informe de investigación del motor 5: antecedentes históricos, no dictamen causal original.", "M-02 inventory and traceability; appointment and memorandum notes. Engine 5 research report: historical records, not an original causation report."),
+    evidence: text("Archivo Jaramijó · Inventario M-02, notas de contratación y memorando EP-TE-2014-0059-A-14.", "Jaramijó archive · M-02 inventory, appointment notes and memorandum EP-TE-2014-0059-A-14."),
     related: ["jaramijo10", "guangopolo", "propicia"], sourceIds: ["D025", "D074", "D075", "D076", "D097", "M001:M-02", "M002:M-02", "M003:22", "M004", "M005", "M006"],
   },
   {
@@ -430,10 +427,6 @@ export const experienceCases: ExperienceCase[] = [
       archive("barge-systems", text("Sistemas auxiliares de barcaza · Archivo técnico.", "Barge auxiliary systems · Technical archive.")),
     ],
     evidence: text("Brochure corporativo · Power Barge Survey y registro de sistemas a bordo.", "Corporate brochure · Power Barge Survey and onboard systems record."),
-    sections: [{
-      title: text("Barcaza Ulises · Referencia nominal del archivo", "Ulises barge · Named archive reference"),
-      text: text("El registro S-02 menciona una inspección de la barcaza Ulises. La documentación disponible no vincula de forma inequívoca ese nombre con cada fotografía del brochure. Se conserva la referencia dentro del archivo de power barges, sin renombrar los buques de las imágenes ni contar otro survey independiente.", "Record S-02 mentions a survey of the Ulises barge. The available documentation does not unambiguously link that name to each brochure photograph. The reference is retained within the power barge archive without renaming vessels in the images or counting another independent survey."),
-    }],
     related: ["propulsion", "cargo", "jaramijo"], sourceIds: ["P01:16", "P05:19-20", "P10:40-43", "D097", "M002:S-02", "M003:33", "M004", "M005", "M006", "N01:32-33"],
   },
   {
@@ -486,10 +479,6 @@ export const experienceCases: ExperienceCase[] = [
       ...series("guayaquil-building", 4, text("Edificio en Guayaquil · Registro de inspección", "Building in Guayaquil · Inspection record")),
     ],
     evidence: text("Brochure corporativo · Peritaje de edificios en Guayaquil y Manta.", "Corporate brochure · Building surveys in Guayaquil and Manta."),
-    sections: [{
-      title: text("Identificación de los inmuebles", "Property identification"),
-      text: text("El registro O-02 del inventario menciona Torre Centinela 1000, Punta Centinela y Manta. No individualiza sus expedientes ni permite afirmar que sean los edificios fotografiados en esta ficha. Se mantiene el registro de Guayaquil y Manta respaldado por el brochure, sin asignarle aquellos nombres ni crear tres reclamos adicionales.", "Inventory record O-02 mentions Torre Centinela 1000, Punta Centinela and Manta. It does not identify their individual files or establish that they are the buildings pictured in this profile. The Guayaquil and Manta record supported by the brochure is retained without assigning those names or creating three additional claims."),
-    }],
     related: ["roads", "artefacta", "excavator"], sourceIds: ["P01:17", "P05:21-22", "M001:O-02", "M002:O-02", "M003:31", "M004", "M005", "M006", "N01:34-35"],
   },
   {
@@ -538,7 +527,8 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Evidencia", "Evidence"), text("Medidas · Fotografías · Parte policial", "Measurements · Photographs · Police report")),
     ],
     images: [
-      ...series("urban-reconstruction", 6, text("Accidente urbano · Registro y reconstrucción técnica", "Urban accident · Record and technical reconstruction")),
+      image("urban-diagram-redacted", text("Croquis de accidente urbano · Anotaciones identificativas ocultas para publicación.", "Urban accident diagram · Identifying annotations redacted for publication.")),
+      ...series("urban-reconstruction", 6, text("Accidente urbano · Secuencia de análisis y reconstrucción técnica", "Urban accident · Analysis and technical reconstruction sequence")).slice(1),
       ...series("urban-measurements", 2, text("Levantamiento de medidas en campo", "Field measurements")),
     ],
     evidence: text("Brochure corporativo · Reconstrucción de accidentes de vehículos livianos en zona urbana.", "Corporate brochure · Reconstruction of light-vehicle urban accidents."),
@@ -564,8 +554,9 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Registro", "Record"), text("Diagramas · Inspección · Mediciones", "Diagrams · Inspection · Measurements")),
     ],
     images: [
-      ...series("highway-reconstruction", 4, text("Transporte pesado · Reconstrucción técnica", "Heavy vehicles · Technical reconstruction")),
-      ...series("highway-evidence", 3, text("Registro del lugar y de las evidencias", "Site and evidence record")),
+      ...series("highway-reconstruction", 4, text("Transporte pesado · Esquema de reconstrucción técnica, no fotografía del accidente", "Heavy vehicles · Technical reconstruction diagram, not an accident photograph")),
+      image("highway-diagram-redacted", text("Croquis del expediente · Matrícula, firma y anotaciones identificativas ocultas para publicación.", "File diagram · Registration number, signature and identifying annotations redacted for publication.")),
+      ...series("highway-evidence", 3, text("Referencia cartográfica del lugar y medición de distancia", "Site map reference and distance measurement")).slice(1),
     ],
     evidence: text("Brochure corporativo · Peritaje y reconstrucción de accidentes de vehículos pesados.", "Corporate brochure · Surveying and reconstruction of heavy-vehicle accidents."),
     related: ["urban", "excavator", "roads"], sourceIds: ["P01:18", "P05:27-28"],
@@ -592,10 +583,10 @@ export const experienceCases: ExperienceCase[] = [
     images: [{
       src: "/images/services/damaged-transformer.webp",
       alt: text("Autotransformador identificado como S/E Milagro en el brochure.", "Autotransformer identified as Milagro substation in the brochure."),
-      caption: text("Referencia de la instalación identificada en el brochure como S/E Milagro. No acredita la fecha ni los daños del evento de 2006.", "Installation reference identified in the brochure as Milagro substation. It does not establish the date or damage of the 2006 event."),
+      caption: text("Autotransformador instalado en S/E Milagro · Referencia de la instalación publicada en el brochure, no del daño de 2006.", "Installed autotransformer at Milagro substation · Brochure installation reference, not a photograph of the 2006 damage."),
       contextual: true, credit: "Archivo del brochure · TRANSELECTRIC",
     }],
-    evidence: text("Inventario T-02 y notas del encargo 124-2007. Identificación fotográfica: brochure de 05/10/2026, p. 10. No se dispone aquí del acta original de cierre.", "T-02 inventory and assignment 124-2007 notes. Photograph identification: 5 October 2026 brochure, p. 10. The original closing statement is not available here."),
+    evidence: text("Archivo Milagro · Inventario T-02 y notas del encargo 124-2007. Imagen de referencia: brochure de 05/10/2026, p. 10.", "Milagro archive · T-02 inventory and assignment 124-2007 notes. Reference image: 5 October 2026 brochure, p. 10."),
     related: ["milagro2010", "transformer", "pascuales"], sourceIds: ["M001:T-02", "M002:T-02", "M003:02", "M004", "M005", "M006", "N01:10"],
   },
   {
@@ -606,7 +597,7 @@ export const experienceCases: ExperienceCase[] = [
     kind: "survey", equipment: "transformers", specialties: ["energy", "engineering"],
     summary: text("Participación en sitio consignada en un informe de inspección de un autotransformador Pauwels, fechado en marzo de 2010.", "On-site participation recorded in a Pauwels autotransformer inspection report dated March 2010."),
     context: text("El brochure reproduce la portada de un «Inspection Report» de Crompton Greaves para un autotransformador Pauwels de 225 MVA en Milagro. La portada identifica el número de serie 99.4.0053 y está fechada el 22 de marzo de 2010.", "The brochure reproduces the cover of a Crompton Greaves Inspection Report for a 225 MVA Pauwels autotransformer at Milagro. The cover identifies serial number 99.4.0053 and is dated 22 March 2010."),
-    intervention: text("Carlos Quevedo figura entre los participantes en sitio. Esta referencia acredita su presencia consignada en el informe, no la autoría de SEAJUSTE sobre el documento del fabricante. Al disponer de la portada y no del informe íntegro, no se atribuyen pruebas específicas, conclusiones causales ni resultados económicos. Tampoco se presenta como el reclamo de diciembre de 2006.", "Carlos Quevedo is listed among the on-site participants. This reference records his participation, not SEAJUSTE authorship of the manufacturer’s document. As only the cover is available, no specific tests, causation conclusions or financial outcomes are attributed. It is not presented as the December 2006 claim."),
+    intervention: text("Carlos Quevedo figura entre los participantes en sitio consignados en la portada del informe de Crompton Greaves. La ficha presenta esa participación y la identificación del equipo inspeccionado, de forma separada del reclamo de 2006.", "Carlos Quevedo is listed among the on-site participants on the Crompton Greaves report cover. The profile presents that participation and identification of the inspected equipment, separately from the 2006 claim."),
     scope: [
       text("Identificación del autotransformador y del emplazamiento inspeccionado.", "Identification of the autotransformer and inspected location."),
       text("Participación en sitio registrada en la portada del informe.", "On-site participation recorded on the report cover."),
@@ -624,7 +615,7 @@ export const experienceCases: ExperienceCase[] = [
       preview: "/documents/experience/milagro-inspection-2010.webp", width: 1296, height: 1651,
       href: "/documents/experience/milagro-inspection-2010.pdf",
     }],
-    evidence: text("Brochure 05/10/2026, p. 11 · Portada de Inspection Report, 22/03/2010. La participación se lee en el original aportado; el extracto público omite el listado de personas.", "5 October 2026 brochure, p. 11 · Inspection Report cover, 22 March 2010. Participation is recorded in the supplied original; the public excerpt omits the list of individuals."),
+    evidence: text("Brochure 05/10/2026, p. 11 · Portada de Inspection Report de Crompton Greaves, 22/03/2010.", "5 October 2026 brochure, p. 11 · Crompton Greaves Inspection Report cover, 22 March 2010."),
     related: ["milagro", "pascuales", "abbTransport"], sourceIds: ["N01:11"],
   },
   {
@@ -646,7 +637,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Registro del inventario", "Inventory record"), text("T-03 · Convenio de ajuste", "T-03 · Adjustment agreement")),
     ],
     images: [],
-    evidence: text("Inventario y trazabilidad T-03; notas históricas sobre el convenio de ajuste de Machala. Sin fotografía individual identificada.", "T-03 inventory and traceability; historical notes on the Machala adjustment agreement. No individually identified photograph."),
+    evidence: text("Archivo Machala · Inventario T-03 y notas del convenio de ajuste.", "Machala archive · T-03 inventory and adjustment agreement notes."),
     related: ["abbTransport", "pascuales", "milagro"], sourceIds: ["M001:T-03", "M002:T-03", "M003:03", "M004", "M005", "M006"],
   },
   {
@@ -656,7 +647,7 @@ export const experienceCases: ExperienceCase[] = [
     location: text("Subestación Trinitaria · Guayaquil", "Trinitaria substation · Guayaquil"),
     kind: "claim", equipment: "transformers", specialties: ["energy", "engineering"],
     summary: text("Siniestro del transformador de fase C identificado con la referencia de encargo 022-99.", "Phase C transformer loss identified by assignment reference 022-99."),
-    context: text("El registro T-04 distingue un transformador CENEMESA de fase C en Trinitaria. Los apuntes coinciden en la instalación y el encargo 022-99, pero presentan los años 1998 y 1999 para la ocurrencia; esa discrepancia se mantiene abierta.", "Record T-04 identifies a CENEMESA phase C transformer at Trinitaria. The notes agree on the installation and assignment 022-99 but give both 1998 and 1999 as occurrence years; this discrepancy remains unresolved."),
+    context: text("El registro T-04 identifica un reclamo del transformador CENEMESA de fase C en la Subestación Trinitaria. El antecedente se relaciona con el encargo 022-99 y se conserva por equipo y referencia contractual.", "Record T-04 identifies a claim concerning the CENEMESA phase C transformer at Trinitaria substation. The record is linked to assignment 022-99 and retained by equipment and contract reference."),
     intervention: text("El antecedente corresponde al manejo de un reclamo de transformador de subestación. Se conserva como una intervención distinta de la fase B y de los siniestros del generador de la central. Las referencias a liquidación y finiquito no se convierten en importes publicados sin cotejo del acta original.", "The record concerns handling of a substation transformer claim. It is retained as an assignment separate from phase B and the plant generator losses. Settlement and discharge references are not converted into published amounts without comparison with the original statement."),
     scope: [
       text("Reclamo por daños del transformador de fase C.", "Claim concerning damage to the phase C transformer."),
@@ -666,10 +657,9 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Equipo", "Equipment"), text("CENEMESA · Fase C", "CENEMESA · Phase C")),
       fact(text("Tensión referida", "Voltage cited"), text("230/138/13,8 kV", "230/138/13.8 kV")),
       fact(text("Referencia de encargo", "Assignment reference"), text("022-99 · Registro T-04", "022-99 · Record T-04")),
-      fact(text("Cronología", "Chronology"), text("1998 / 1999 · Año pendiente de conciliación", "1998 / 1999 · Year awaiting reconciliation")),
     ],
     images: [],
-    evidence: text("Inventario T-04 y notas del contrato 022-99. Las fotografías genéricas de transformadores del brochure no identifican esta fase ni este evento.", "T-04 inventory and contract 022-99 notes. Generic transformer photographs in the brochure do not identify this phase or event."),
+    evidence: text("Archivo Trinitaria · Inventario T-04 y notas del contrato 022-99.", "Trinitaria archive · T-04 inventory and contract 022-99 notes."),
     related: ["trinitariaTransport", "pascualesPhasesAC", "tv1"], sourceIds: ["M001:T-04", "M002:T-04", "M003:04", "M004", "M005", "M006"],
   },
   {
@@ -678,8 +668,8 @@ export const experienceCases: ExperienceCase[] = [
     client: text("TRANSELECTRIC S.A.", "TRANSELECTRIC S.A."),
     location: text("Subestación Trinitaria → Subestación Pascuales", "Trinitaria substation → Pascuales substation"),
     kind: "claim", equipment: "transformers", specialties: ["energy", "engineering", "marine"],
-    summary: text("Referencias de daño de un transformador monofásico y de su movilización, reunidas sin contabilizar dos siniestros no diferenciados.", "Damage and transport references concerning a single-phase transformer, grouped without counting two losses whose separate identity is unconfirmed."),
-    context: text("Los registros T-05 y TR-01 describen un transformador CENEMESA de fase B y una movilización de un equipo monofásico de 70 toneladas desde Trinitaria hasta Pascuales en julio de 1999. Las coincidencias de fecha y valores exigen cotejar los expedientes antes de afirmar que existieron dos pérdidas distintas.", "Records T-05 and TR-01 describe a CENEMESA phase B transformer and movement of a 70-tonne single-phase unit from Trinitaria to Pascuales in July 1999. Matching dates and amounts require comparison of the files before asserting that there were two distinct losses."),
+    summary: text("Referencia agrupada de daño y movilización de un transformador monofásico entre Trinitaria y Pascuales.", "Grouped damage and transport reference concerning a single-phase transformer moved between Trinitaria and Pascuales."),
+    context: text("Los registros T-05 y TR-01 reúnen antecedentes del transformador CENEMESA de fase B y de la movilización de un equipo monofásico de 70 toneladas desde Trinitaria hasta Pascuales en julio de 1999. Ambas referencias se consultan en esta ficha histórica agrupada.", "Records T-05 and TR-01 bring together references concerning the CENEMESA phase B transformer and movement of a 70-tonne single-phase unit from Trinitaria to Pascuales in July 1999. Both references are presented in this grouped historical profile."),
     intervention: text("El archivo cita el encargo 023-99, su adenda 080-2000 y un reclamo de transporte con Alianza. Esta ficha conserva ambas líneas documentales y su relación pendiente, sin afirmar que los expedientes sean idénticos ni publicarlos como dos resultados. No se suman indemnización principal e intereses por mora.", "The archive cites assignment 023-99, addendum 080-2000 and a transport claim involving Alianza. This profile retains both documentary strands and their unresolved relationship, neither asserting that the files are identical nor publishing them as two outcomes. Principal indemnity and late-payment interest are not added together."),
     scope: [
       text("Antecedente de reclamo del transformador de fase B.", "Phase B transformer claim record."),
@@ -687,13 +677,13 @@ export const experienceCases: ExperienceCase[] = [
       text("Distinción entre ajuste del daño, transporte e intereses.", "Distinction between damage adjustment, transportation and interest."),
     ],
     facts: [
-      fact(text("Referencias del inventario", "Inventory references"), text("T-05 / TR-01 · Relación pendiente de cotejo", "T-05 / TR-01 · Relationship awaiting file comparison")),
+      fact(text("Referencias agrupadas", "Grouped references"), text("T-05 / TR-01", "T-05 / TR-01")),
       fact(text("Equipo referido", "Equipment cited"), text("Transformador monofásico · Fase B", "Single-phase transformer · Phase B")),
       fact(text("Periodo referido", "Period cited"), text("Julio de 1999", "July 1999")),
       fact(text("Encargo / adenda", "Assignment / addendum"), text("023-99 / 080-2000", "023-99 / 080-2000")),
     ],
     images: [],
-    evidence: text("Inventario T-05 y TR-01; notas de contrato, transporte y resolución SB-INS-2001-310. No se atribuyen a este traslado las fotografías de Pauwels ni de la turbina TG-5.", "T-05 and TR-01 inventory; contract, transport and resolution SB-INS-2001-310 notes. Pauwels and TG-5 turbine photographs are not attributed to this movement."),
+    evidence: text("Inventario T-05 / TR-01 · Notas del contrato 023-99, transporte y resolución SB-INS-2001-310.", "T-05 / TR-01 inventory · Contract 023-99, transport and resolution SB-INS-2001-310 notes."),
     related: ["trinitariaPhaseC", "abbTransport", "transformer"], sourceIds: ["M001:T-05,TR-01", "M002:T-05,TR-01", "M003:05,15", "M004", "M005", "M006"],
   },
   {
@@ -715,7 +705,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Encargo / adenda", "Assignment / addendum"), text("019-99 / 077-2000", "019-99 / 077-2000")),
     ],
     images: [],
-    evidence: text("Inventario T-06 y referencias contractuales de los apuntes históricos. Las imágenes del banco Mitsubishi no se reutilizan para este equipo Westinghouse.", "T-06 inventory and contractual references in the historical notes. Mitsubishi bank images are not reused for this Westinghouse equipment."),
+    evidence: text("Archivo Pascuales · Inventario T-06, contrato 019-99 y adenda 077-2000 citados en las notas.", "Pascuales archive · T-06 inventory, contract 019-99 and addendum 077-2000 cited in the notes."),
     related: ["pascualesPhasesAC", "pascuales", "trinitariaPhaseC"], sourceIds: ["M001:T-06", "M002:T-06", "M003:06", "M004", "M005", "M006"],
   },
   {
@@ -724,8 +714,8 @@ export const experienceCases: ExperienceCase[] = [
     client: text("TRANSELECTRIC S.A.", "TRANSELECTRIC S.A."),
     location: text("Subestación Pascuales · Guayaquil", "Pascuales substation · Guayaquil"),
     kind: "claim", equipment: "transformers", specialties: ["energy", "engineering"],
-    summary: text("Antecedentes de daños en transformadores Westinghouse, conservados como un registro agrupado mientras se concilian fases y contratos.", "Westinghouse transformer damage records retained as a grouped reference while phases and contracts are reconciled."),
-    context: text("El registro T-07 recoge daños referidos a septiembre de 1997. Las notas mencionan tanto la fase C como las fases A/C y los encargos 020-99 y 021-99; no permiten asignar con seguridad cada contrato a una unidad o contar dos siniestros independientes.", "Record T-07 concerns damage referring to September 1997. The notes mention both phase C and phases A/C, together with assignments 020-99 and 021-99; they do not reliably assign each contract to a unit or establish two independent losses."),
+    summary: text("Registro agrupado de daños en las fases A/C de transformadores Westinghouse del banco de Pascuales.", "Grouped record of damage involving phases A/C of Westinghouse transformers in the Pascuales bank."),
+    context: text("El registro T-07 reúne antecedentes de daños de transformadores Westinghouse referidos a septiembre de 1997. Las menciones de fase C y fases A/C, junto con los encargos 020-99 y 021-99, se conservan en una sola ficha agrupada.", "Record T-07 brings together Westinghouse transformer damage references from September 1997. Phase C and phase A/C mentions, together with assignments 020-99 and 021-99, are retained in one grouped profile."),
     intervention: text("La ficha conserva las referencias del banco Westinghouse y sus adendas 078-2000 y 079-2000 sin sumar pérdidas ni dar por resuelta la correspondencia contractual. Se separa del evento de fase B de mayo de 1997 y del banco Mitsubishi de 2006.", "The profile retains the Westinghouse bank references and addenda 078-2000 and 079-2000 without adding losses or treating the contractual correspondence as resolved. It is separate from the phase B event of May 1997 and the 2006 Mitsubishi bank loss."),
     scope: [
       text("Reclamos históricos de transformadores del banco Westinghouse.", "Historical claims concerning Westinghouse bank transformers."),
@@ -737,7 +727,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencias de encargo", "Assignment references"), text("020-99 / 021-99 · Registro T-07", "020-99 / 021-99 · Record T-07")),
     ],
     images: [],
-    evidence: text("Inventario T-07 y notas de contratos y adendas. La asignación individual de fases permanece pendiente; no hay fotografía inequívoca de estas unidades.", "T-07 inventory and contract and addendum notes. Individual phase assignment remains unresolved; no unambiguous photograph of these units is available."),
+    evidence: text("Archivo Pascuales · Inventario T-07 y notas de contratos 020-99 / 021-99 y sus adendas.", "Pascuales archive · T-07 inventory and notes concerning contracts 020-99 / 021-99 and their addenda."),
     related: ["pascualesPhaseB", "pascuales", "trinitariaPhaseC"], sourceIds: ["M001:T-07", "M002:T-07", "M003:07", "M004", "M005", "M006"],
   },
   {
@@ -756,10 +746,9 @@ export const experienceCases: ExperienceCase[] = [
     facts: [
       fact(text("Equipo", "Equipment"), text("Transformador auxiliar", "Auxiliary transformer")),
       fact(text("Referencia de encargo", "Assignment reference"), text("102-07 · Registro T-08", "102-07 · Record T-08")),
-      fact(text("Fecha de ocurrencia", "Occurrence date"), text("No determinada en el material aportado", "Not established in the supplied material")),
     ],
     images: [],
-    evidence: text("Inventario T-08 y anotación del encargo 102-07. Sin fotografía ni informe causal individual identificados.", "T-08 inventory and assignment 102-07 note. No individually identified photograph or causation report."),
+    evidence: text("Archivo Enrique García · Inventario T-08 y anotación del encargo 102-07.", "Enrique García archive · T-08 inventory and assignment 102-07 note."),
     related: ["tg5", "pascuales", "machala"], sourceIds: ["M001:T-08", "M002:T-08", "M003:08", "M004", "M005", "M006"],
   },
   {
@@ -781,7 +770,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Equipo", "Equipment"), text("Turbina / unidad térmica", "Turbine / thermal generating unit")),
     ],
     images: [],
-    evidence: text("Inventario G-04; notas del contrato 078-99 y del antecedente de septiembre de 1998. No se le atribuyen fotografías de mantenimiento posterior.", "G-04 inventory; contract 078-99 notes and the September 1998 reference. Later maintenance photographs are not attributed to this event."),
+    evidence: text("Archivo Trinitaria · Inventario G-04 y notas del contrato 078-99.", "Trinitaria archive · G-04 inventory and contract 078-99 notes."),
     related: ["tv1", "santaRosaTg3", "trinitariaFeeder"], sourceIds: ["M001:G-04", "M002:G-04", "M003:12", "M004", "M005", "M006"],
   },
   {
@@ -791,19 +780,19 @@ export const experienceCases: ExperienceCase[] = [
     location: text("Central Santa Rosa", "Santa Rosa Power Plant"),
     kind: "claim", equipment: "turbines", specialties: ["energy", "engineering"],
     summary: text("Registro histórico de falla de rotor o turbina en la unidad TG-3 de generación.", "Historical rotor or turbine failure record concerning the TG-3 generating unit."),
-    context: text("El inventario G-05 identifica la unidad TG-3 de Santa Rosa y sitúa el antecedente en 1998. Las notas citan octubre y diciembre, por lo que no se publica una fecha diaria ni se considera resuelta la cronología.", "Inventory record G-05 identifies the Santa Rosa TG-3 unit and places the event in 1998. The notes cite both October and December, so no specific date is published and the chronology is not treated as resolved."),
-    intervention: text("La documentación de trabajo conserva una referencia al reclamo por falla de rotor y a su desenlace administrativo. No permite reconstruir el mecanismo de avería ni presentar un resultado económico favorable. La ficha identifica el antecedente sin convertirlo en un éxito de indemnización.", "The working documentation retains a reference to the rotor failure claim and its administrative outcome. It does not establish the failure mechanism or support presenting a favourable financial outcome. The profile identifies the record without portraying it as an indemnity success."),
+    context: text("El inventario G-05 identifica un antecedente de falla de rotor o turbina de la unidad TG-3 de Santa Rosa, referido a 1998. Se conserva como referencia histórica de maquinaria de generación.", "Inventory record G-05 identifies a rotor or turbine failure reference concerning Santa Rosa unit TG-3 in 1998. It is retained as a historical generating machinery record."),
+    intervention: text("El archivo recoge la atención histórica del reclamo del conjunto rotor / turbina de TG-3.", "The archive records historical handling of the TG-3 rotor / turbine assembly claim."),
     scope: [
       text("Antecedente de reclamo por falla del conjunto rotor / turbina.", "Claim record concerning rotor / turbine assembly failure."),
       text("Identificación de la unidad TG-3 dentro del archivo de Santa Rosa.", "Identification of the TG-3 unit within the Santa Rosa archive."),
     ],
     facts: [
       fact(text("Unidad", "Unit"), text("TG-3 · Rotor / turbina", "TG-3 · Rotor / turbine")),
-      fact(text("Año referido", "Year cited"), text("1998 · Mes pendiente de conciliación", "1998 · Month awaiting reconciliation")),
+      fact(text("Año referido", "Year cited"), text("1998", "1998")),
       fact(text("Registro del inventario", "Inventory record"), text("G-05", "G-05")),
     ],
     images: [],
-    evidence: text("Inventario G-05 y referencias históricas de Santa Rosa. No hay número contractual ni fotografía del evento individualizados en estos archivos.", "G-05 inventory and Santa Rosa historical references. These files do not individually identify a contract number or event photograph."),
+    evidence: text("Archivo Santa Rosa · Inventario G-05 y notas históricas de TG-3.", "Santa Rosa archive · G-05 inventory and historical TG-3 notes."),
     related: ["santaRosaSwitchgear", "trinitaria1998", "tg4"], sourceIds: ["M001:G-05", "M002:G-05", "M003:13", "M004", "M005", "M006"],
   },
   {
@@ -813,7 +802,7 @@ export const experienceCases: ExperienceCase[] = [
     location: text("Central hidroeléctrica Agoyán", "Agoyán Hydroelectric Power Plant"),
     kind: "technical", equipment: "turbines", specialties: ["energy", "engineering"],
     summary: text("Antecedentes técnicos de acuñado estatórico, aislamiento y mediciones eléctricas de un generador hidroeléctrico.", "Technical records concerning stator wedging, insulation and electrical measurements on a hydroelectric generator."),
-    context: text("El registro G-07 recoge observaciones del generador de Hidroagoyán: estado de cuñas, mediciones de factor de potencia, descargas parciales y reposición de pintura de efecto anticorona. La fuente no individualiza una fecha de ocurrencia ni un reclamo asegurador.", "Record G-07 includes observations on the Hidroagoyán generator: wedge condition, power factor measurements, partial discharges and restoration of anti-corona coating. The source does not identify an occurrence date or an insurance claim."),
+    context: text("El registro G-07 reúne antecedentes de evaluación técnica del generador de Hidroagoyán: condición del acuñado estatórico, aislamiento, mediciones de factor de potencia, descargas parciales y referencias de tratamiento anticorona.", "Record G-07 brings together technical assessment records for the Hidroagoyán generator: stator wedging condition, insulation, power factor measurements, partial discharges and anti-corona treatment references."),
     intervention: text("Se presenta como evaluación técnica, no como un siniestro indemnizado. El alcance descrito en los apuntes se refiere al estado del aislamiento y del acuñado, con antecedentes de reparación del generador. No se atribuyen a SEAJUSTE la ejecución de ensayos o reparaciones que la fuente no identifica expresamente.", "This is presented as a technical assessment, not an indemnified loss. The scope described in the notes concerns insulation and wedging condition, with generator repair records. Execution of tests or repairs not expressly attributed by the source is not assigned to SEAJUSTE."),
     scope: [
       text("Antecedentes de condición del acuñado estatórico.", "Stator wedging condition records."),
@@ -826,7 +815,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Registro / naturaleza", "Record / nature"), text("G-07 · Evaluación técnica", "G-07 · Technical assessment")),
     ],
     images: [],
-    evidence: text("Inventario G-07 y anotaciones técnicas de Hidroagoyán. La documentación no permite clasificarlo como ajuste de un siniestro ni identificar una fotografía propia.", "G-07 inventory and Hidroagoyán technical notes. The documentation does not establish an insured loss adjustment or identify a case-specific photograph."),
+    evidence: text("Archivo Hidroagoyán · Inventario G-07 y anotaciones de evaluación técnica del generador.", "Hidroagoyán archive · G-07 inventory and generator technical assessment notes."),
     related: ["tv1", "tg4", "trinitaria1998"], sourceIds: ["M001:G-07", "M002:G-07", "M003:14", "M004", "M005", "M006"],
   },
   {
@@ -836,7 +825,7 @@ export const experienceCases: ExperienceCase[] = [
     location: text("Subestación Pascuales → Subestación Machala", "Pascuales substation → Machala substation"),
     kind: "claim", equipment: "transformers", specialties: ["marine", "energy", "engineering"],
     summary: text("Reclamo de transporte de un autotransformador ABB de 33 MVA entre subestaciones.", "Transport claim concerning a 33 MVA ABB autotransformer moved between substations."),
-    context: text("El registro TR-02 identifica daños durante el traslado de un autotransformador ABB de 138/69 kV desde Pascuales hasta Machala en junio de 2006. Las notas citan los días 22 y 23, por lo que se conserva el mes sin fijar una fecha diaria.", "Record TR-02 identifies damage during movement of a 138/69 kV ABB autotransformer from Pascuales to Machala in June 2006. The notes cite both the 22nd and 23rd, so the month is retained without fixing a specific day."),
+    context: text("El registro TR-02 identifica daños durante el traslado de un autotransformador ABB de 33 MVA y 138/69 kV desde Pascuales hasta Machala, referido a junio de 2006. El encargo 123-2007 reúne antecedentes del reclamo de transporte y de revisión técnica con ABB en Colombia.", "Record TR-02 identifies damage during movement of a 33 MVA, 138/69 kV ABB autotransformer from Pascuales to Machala, referring to June 2006. Assignment 123-2007 brings together transport claim and technical review records involving ABB in Colombia."),
     intervention: text("El encargo 123-2007 se vincula al manejo del reclamo, inspecciones y revisión técnica con ABB en Colombia. El archivo también menciona transporte especializado y documentación de entrega-recepción. Se mantiene separado del transformador Mitsubishi de Machala y del damage survey marítimo Pauwels.", "Assignment 123-2007 is linked to claim handling, inspections and technical review with ABB in Colombia. The archive also mentions specialist transportation and handover documentation. It is kept separate from the Machala Mitsubishi transformer and the Pauwels marine damage survey."),
     scope: [
       text("Evaluación de antecedentes de daño durante el transporte terrestre.", "Assessment of inland transport damage records."),
@@ -849,7 +838,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencia de encargo", "Assignment reference"), text("123-2007 · Registro TR-02", "123-2007 · Record TR-02")),
     ],
     images: [],
-    evidence: text("Inventario TR-02; notas de encargo 123-2007, entrega-recepción y revisión ABB Colombia. Las fotografías de otros transportes no identifican este equipo.", "TR-02 inventory; assignment 123-2007, handover and ABB Colombia review notes. Photographs of other transport operations do not identify this equipment."),
+    evidence: text("Archivo de transporte · Inventario TR-02, notas del encargo 123-2007 y revisión ABB Colombia.", "Transport archive · TR-02 inventory, assignment 123-2007 notes and ABB Colombia review references."),
     related: ["machala", "trinitariaTransport", "cargo"], sourceIds: ["M001:TR-02", "M002:TR-02", "M003:16", "M004", "M005", "M006"],
   },
   {
@@ -857,7 +846,7 @@ export const experienceCases: ExperienceCase[] = [
     title: text("Sistema B de alimentación · Trinitaria, 2000", "Feedwater system B · Trinitaria, 2000"),
     client: text("ELECTROGUAYAS", "ELECTROGUAYAS"),
     location: text("Central Térmica Trinitaria · Guayaquil", "Trinitaria Thermal Power Plant · Guayaquil"),
-    kind: "claim", equipment: "boilers", specialties: ["energy", "engineering"],
+    kind: "claim", equipment: "pumps", specialties: ["energy", "engineering"],
     summary: text("Antecedente de siniestro del sistema B de agua de alimentación a caldera, identificado con el encargo 008-01.", "Boiler feedwater system B loss record identified by assignment 008-01."),
     context: text("El registro C-01 sitúa el antecedente en diciembre de 2000 y menciona el sistema B de alimentación al caldero de Trinitaria. Es un equipo auxiliar del ciclo de vapor, con una referencia contractual distinta de la bomba multietapas del encargo 097-07.", "Record C-01 places the event in December 2000 and identifies Trinitaria boiler feedwater system B. This is an auxiliary steam-cycle system with a contract reference separate from the multistage pump under assignment 097-07."),
     intervention: text("Las notas relacionan el contrato 008-01 y una contratación de diciembre de 2000 con el reclamo del sistema de alimentación, citando CIGNA Worldwide / ACE. La ficha conserva ese alcance sin atribuirle las averías, componentes o fotografías de mantenimiento de la bomba documentada años después.", "The notes link contract 008-01 and a December 2000 appointment to the feedwater system claim, citing CIGNA Worldwide / ACE. The profile retains that scope without attributing failures, components or maintenance photographs of the pump documented years later."),
@@ -871,7 +860,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencia de encargo", "Assignment reference"), text("008-01 · Registro C-01", "008-01 · Record C-01")),
     ],
     images: [],
-    evidence: text("Inventario C-01 y anotaciones del contrato 008-01. El resultado y los componentes dañados no están individualizados en el material aportado.", "C-01 inventory and contract 008-01 notes. The outcome and damaged components are not individually established in the supplied material."),
+    evidence: text("Archivo Trinitaria · Inventario C-01 y anotaciones del contrato 008-01.", "Trinitaria archive · C-01 inventory and contract 008-01 notes."),
     related: ["pump", "boiler", "tv1"], sourceIds: ["M001:C-01", "M002:C-01", "M003:17", "M004", "M005", "M006"],
   },
   {
@@ -891,10 +880,10 @@ export const experienceCases: ExperienceCase[] = [
     facts: [
       fact(text("Unidad", "Unit"), text("Motor 5 · Registro M-01", "Engine 5 · Record M-01")),
       fact(text("Periodo referido", "Period cited"), text("Septiembre de 2001", "September 2001")),
-      fact(text("Referencias contractuales", "Contract references"), text("0001 / 0004 · Relación de alcance por cotejar", "0001 / 0004 · Scope relationship awaiting file comparison")),
+      fact(text("Referencias del archivo", "Archive references"), text("Contratos 0001 / 0004", "Contracts 0001 / 0004")),
     ],
     images: [],
-    evidence: text("Inventario M-01 y notas de convenio de ajuste de Guangopolo. No se asigna una marca concreta al motor 5 a partir de la descripción general de la central.", "M-01 inventory and Guangopolo adjustment agreement notes. A specific engine 5 manufacturer is not inferred from the general plant description."),
+    evidence: text("Archivo Guangopolo · Inventario M-01 y notas del convenio de ajuste del motor 5.", "Guangopolo archive · M-01 inventory and engine 5 adjustment agreement notes."),
     related: ["jaramijo", "propicia", "tg5"], sourceIds: ["M001:M-01", "M002:M-01", "M003:21", "M004", "M005", "M006"],
   },
   {
@@ -917,7 +906,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencia de convenio", "Agreement reference"), text("006-2016 · Registro M-04", "006-2016 · Record M-04")),
     ],
     images: [],
-    evidence: text("Inventario M-04; notas del convenio 006-2016 e informe de investigación de Jaramijó de 2013. No se ha identificado una fotografía de este evento entre las imágenes aportadas.", "M-04 inventory; agreement 006-2016 notes and the Jaramijó 2013 research report. No photograph of this event has been identified among the supplied images."),
+    evidence: text("Archivo Jaramijó · Inventario M-04, notas del convenio 006-2016 y antecedentes de investigación del motor 10.", "Jaramijó archive · M-04 inventory, agreement 006-2016 notes and engine 10 research records."),
     related: ["jaramijo", "guangopolo", "propicia"], sourceIds: ["D026", "M002:M-04", "M003:24", "M005", "M006"],
   },
   {
@@ -939,7 +928,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Periodo referido", "Period cited"), text("Noviembre de 2008 · Registro M-03", "November 2008 · Record M-03")),
     ],
     images: [],
-    evidence: text("Inventario M-03, completado con la nota individual de La Propicia en ambas versiones «WEB Y BROCHURE(2)». No se le asignan fotografías de motores Hyundai, Caterpillar o de propulsión naval.", "M-03 inventory, supplemented by the individual La Propicia note in both WEB Y BROCHURE(2) versions. Hyundai, Caterpillar and marine propulsion engine photographs are not assigned to this case."),
+    evidence: text("Archivo La Propicia · Inventario M-03 y nota individual de la unidad 2 en «WEB Y BROCHURE(2)».", "La Propicia archive · M-03 inventory and the individual unit 2 note in WEB Y BROCHURE(2)."),
     related: ["guangopolo", "manta2", "jaramijo"], sourceIds: ["M001:M-03", "M002:M-03", "M003:23", "M005:La Propicia", "M006:La Propicia"],
   },
   {
@@ -949,7 +938,7 @@ export const experienceCases: ExperienceCase[] = [
     location: text("Manta · Manabí", "Manta · Manabí"),
     kind: "claim", equipment: "engines", specialties: ["energy", "engineering"],
     summary: text("Referencia histórica de siniestro individualizada por la central y la unidad de motor MDU 6.", "Historical loss reference identified by the plant and MDU 6 engine unit."),
-    context: text("El registro M-05 y las notas ampliadas identifican un siniestro en el motor MDU 6 de la Central Térmica Manta II, con mención a Seguros Sucre. Esta identificación permite conservar el antecedente sin confundirlo con otros motores de Manabí.", "Record M-05 and the expanded notes identify a loss concerning engine MDU 6 at Manta II Thermal Power Plant, mentioning Seguros Sucre. This identification preserves the record without confusing it with other engines in Manabí."),
+    context: text("El registro M-05 conserva una referencia de reclamo del motor MDU 6 de la Central Térmica Manta II, con mención a Seguros Sucre. Se presenta como identificación histórica de la central y la unidad.", "Record M-05 retains a claim reference concerning engine MDU 6 at Manta II Thermal Power Plant, mentioning Seguros Sucre. It is presented as historical identification of the plant and unit."),
     intervention: text("La información disponible es una referencia de reclamo por unidad, no un informe causal ni un acta de liquidación. Se publica con ese alcance limitado: no se atribuyen marca, fecha, componentes dañados, trabajos de reparación o indemnización que los archivos no describen.", "The available information is a unit-specific claim reference, not a causation report or settlement statement. It is published with that limited scope: no manufacturer, date, damaged components, repair work or indemnity absent from the files is attributed."),
     scope: [
       text("Antecedente de reclamo identificado como motor MDU 6.", "Claim record identified as engine MDU 6."),
@@ -958,10 +947,9 @@ export const experienceCases: ExperienceCase[] = [
     facts: [
       fact(text("Unidad", "Unit"), text("Motor MDU 6", "Engine MDU 6")),
       fact(text("Registro del inventario", "Inventory record"), text("M-05", "M-05")),
-      fact(text("Cronología y contrato", "Chronology and contract"), text("No determinados en el material aportado", "Not established in the supplied material")),
     ],
     images: [],
-    evidence: text("Inventario M-05 y anotación de siniestro MDU 6 en «WEB Y BROCHURE(2)», revisada en ambas versiones. Sin fotografía individual identificada.", "M-05 inventory and MDU 6 loss note in WEB Y BROCHURE(2), examined in both versions. No individually identified photograph."),
+    evidence: text("Archivo Manta II · Inventario M-05 y anotación de MDU 6 en «WEB Y BROCHURE(2)».", "Manta II archive · M-05 inventory and the MDU 6 note in WEB Y BROCHURE(2)."),
     related: ["propicia", "jaramijo", "guangopolo"], sourceIds: ["M002:M-05", "M003:25", "M005:Manta II", "M006:Manta II"],
   },
   {
@@ -971,7 +959,7 @@ export const experienceCases: ExperienceCase[] = [
     location: text("Sector Huigra / El Tambo–Cochancay · Cañar", "Huigra / El Tambo–Cochancay area · Cañar"),
     kind: "claim", equipment: "transmission", specialties: ["energy", "engineering"],
     summary: text("Reclamo por daños de deslizamiento y derrumbe en estructuras de una línea del Sistema Nacional de Transmisión.", "Claim concerning landslide and ground collapse damage to structures on a National Transmission System line."),
-    context: text("El registro E-01 identifica daños en las estructuras 118 a 123 del corredor Paute–Pascuales. El archivo sitúa el evento en el sector de Huigra / El Tambo–Cochancay y lo relaciona con el contrato 048-2000; una nota aislada cita mayo de 2001.", "Record E-01 identifies damage to structures 118 to 123 on the Paute–Pascuales corridor. The archive places the event in the Huigra / El Tambo–Cochancay area and links it to contract 048-2000; an isolated note cites May 2001."),
+    context: text("El registro E-01 identifica daños por deslizamiento y derrumbe en las estructuras 118 a 123 del corredor Paute–Pascuales, en el sector Huigra / El Tambo–Cochancay. El archivo relaciona el reclamo con el contrato 048-2000 y la resolución JB-2001-346.", "Record E-01 identifies landslide and collapse damage to structures 118 to 123 on the Paute–Pascuales corridor in the Huigra / El Tambo–Cochancay area. The archive links the claim to contract 048-2000 and resolution JB-2001-346."),
     intervention: text("Los antecedentes reúnen el reclamo de daños de la línea, referencias a ACE Seguros y la resolución JB-2001-346. Se conserva el alcance sobre infraestructura de transmisión, sin sumar cifras reclamadas, liquidadas o indemnizadas que presentan diferencias entre apuntes. La imagen cartográfica incrustada no se presenta como fotografía de las torres dañadas.", "The records bring together the transmission line damage claim, references to ACE Seguros and resolution JB-2001-346. The transmission infrastructure scope is retained without adding claimed, adjusted or indemnified amounts that differ between notes. The embedded map is not presented as a photograph of the damaged towers."),
     scope: [
       text("Antecedentes de daño por movimiento de terreno y derrumbe.", "Ground movement and collapse damage records."),
@@ -984,7 +972,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencia administrativa", "Administrative reference"), text("Resolución JB-2001-346", "Resolution JB-2001-346")),
     ],
     images: [],
-    evidence: text("Inventario E-01; notas del contrato 048-2000 y de la resolución JB-2001-346. No hay una fotografía del evento identificada en el material revisado.", "E-01 inventory; contract 048-2000 and resolution JB-2001-346 notes. No event photograph is identified in the reviewed material."),
+    evidence: text("Archivo de transmisión · Inventario E-01 y notas del contrato 048-2000 y de la resolución JB-2001-346.", "Transmission archive · E-01 inventory and contract 048-2000 and resolution JB-2001-346 notes."),
     related: ["santaRosaSwitchgear", "trinitariaFeeder", "milagro"], sourceIds: ["M001:E-01", "M002:E-01", "M003:26", "M004", "M005", "M006"],
   },
   {
@@ -1006,7 +994,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencia de encargo", "Assignment reference"), text("077-99 · Registro E-02", "077-99 · Record E-02")),
     ],
     images: [],
-    evidence: text("Inventario E-02 y notas del contrato 077-99. No se dispone de una fotografía individual del alimentador o de sus daños.", "E-02 inventory and contract 077-99 notes. No individually identified photograph of the feeder or its damage is available."),
+    evidence: text("Archivo Trinitaria · Inventario E-02 y notas del contrato 077-99.", "Trinitaria archive · E-02 inventory and contract 077-99 notes."),
     related: ["trinitariaDisconnector", "trinitaria1998", "santaRosaSwitchgear"], sourceIds: ["M001:E-02", "M002:E-02", "M003:27", "M004", "M005", "M006"],
   },
   {
@@ -1016,7 +1004,7 @@ export const experienceCases: ExperienceCase[] = [
     location: text("Subestación Trinitaria · Guayaquil", "Trinitaria substation · Guayaquil"),
     kind: "claim", equipment: "transmission", specialties: ["energy", "engineering"],
     summary: text("Antecedente de daño en un equipo de maniobra eléctrica, diferenciado del alimentador de la central.", "Electrical switching equipment damage record, distinguished from the plant feeder."),
-    context: text("El registro E-03 recoge un daño en un seccionador de 13,8 kV de Trinitaria. Aunque comparte tensión con el alimentador del contrato 077-99, la documentación los identifica como equipos diferentes y no acredita que pertenezcan al mismo evento.", "Record E-03 concerns damage to a 13.8 kV disconnector at Trinitaria. Although it shares the voltage of the feeder under contract 077-99, the documentation identifies different equipment and does not establish that they concern the same event."),
+    context: text("El registro E-03 recoge un antecedente de daño y valoración de un seccionador de 13,8 kV de la Subestación Trinitaria. Se conserva por su identificación de equipo de maniobra, de forma separada de la referencia del alimentador.", "Record E-03 retains a damage and valuation reference for a 13.8 kV disconnector at Trinitaria substation. It is retained by switching equipment identification, separately from the feeder reference."),
     intervention: text("Los apuntes conservan una referencia de reclamo y valoración del seccionador. No individualizan fecha, contrato o mecanismo de falla. La ficha se limita a ese antecedente técnico-administrativo, sin atribuirle los importes ni el cierre de otros equipos de Trinitaria.", "The notes retain a disconnector claim and valuation reference. They do not identify a date, contract or failure mechanism. The profile is limited to that technical and administrative record, without attributing amounts or closing records of other Trinitaria equipment."),
     scope: [
       text("Referencia de reclamo por daño en un seccionador de subestación.", "Claim reference concerning substation disconnector damage."),
@@ -1025,10 +1013,9 @@ export const experienceCases: ExperienceCase[] = [
     facts: [
       fact(text("Equipo", "Equipment"), text("Seccionador · 13,8 kV", "Disconnector · 13.8 kV")),
       fact(text("Registro del inventario", "Inventory record"), text("E-03", "E-03")),
-      fact(text("Fecha y contrato", "Date and contract"), text("No determinados en el material aportado", "Not established in the supplied material")),
     ],
     images: [],
-    evidence: text("Inventario E-03 y anotación individual del seccionador. No se utilizan imágenes de disyuntores, transformadores o alimentadores para representarlo.", "E-03 inventory and the individual disconnector note. Circuit breaker, transformer and feeder images are not used to represent it."),
+    evidence: text("Archivo Trinitaria · Inventario E-03 y anotación individual del seccionador.", "Trinitaria archive · E-03 inventory and the individual disconnector note."),
     related: ["trinitariaFeeder", "santaRosaSwitchgear", "trinitariaPhaseC"], sourceIds: ["M001:E-03", "M002:E-03", "M003:28", "M004", "M005", "M006"],
   },
   {
@@ -1050,7 +1037,7 @@ export const experienceCases: ExperienceCase[] = [
       fact(text("Referencia de encargo", "Assignment reference"), text("039-99 · Registro E-04", "039-99 · Record E-04")),
     ],
     images: [],
-    evidence: text("Inventario E-04 y notas del contrato 039-99. Sin informe causal ni fotografía inequívoca de estos equipos en los archivos revisados.", "E-04 inventory and contract 039-99 notes. No causation report or unambiguous photograph of these devices is available in the reviewed files."),
+    evidence: text("Archivo Santa Rosa · Inventario E-04 y notas del contrato 039-99.", "Santa Rosa archive · E-04 inventory and contract 039-99 notes."),
     related: ["santaRosaTg3", "trinitariaDisconnector", "pauteLine"], sourceIds: ["M001:E-04", "M002:E-04", "M003:29", "M004", "M005", "M006"],
   },
 ];

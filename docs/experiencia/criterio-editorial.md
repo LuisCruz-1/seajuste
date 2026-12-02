@@ -17,6 +17,12 @@ primera revisión. El catálogo actual reúne **40 fichas bilingües**, frente a
 la correspondencia de los 35 registros y las reservas fotográficas se detallan en
 [ampliacion-noviembre-2026.md](./ampliacion-noviembre-2026.md).
 
+La [revisión del cliente de diciembre](./revision-diciembre-2026.md) reorganiza
+las mismas 40 fichas en once especialidades técnicas: 19 casos, inspecciones y
+dossiers en la vista principal y 21 referencias en un archivo histórico
+secundario. Actualiza la denominación de ingeniería, la navegación y el tono
+editorial, sin añadir importes ni convertir datos pendientes en confirmados.
+
 No se han ejecutado pruebas, lint, build, recorridos del sitio ni capturas de la
 web, conforme a la instrucción vigente. Las imágenes de revisión fueron hojas
 de contacto y reproducciones de los documentos de origen, no capturas del sitio.
