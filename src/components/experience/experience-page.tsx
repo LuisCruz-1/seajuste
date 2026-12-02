@@ -11,8 +11,8 @@ import { homeFontClassName } from "@/lib/home-fonts";
 import { formatMoney, href, t, type Locale } from "@/lib/i18n";
 import { Breadcrumbs } from "../site";
 import { ExperienceBrowser, ExperienceResults } from "./case-browser";
-import { ExperienceCard, toExperienceCard } from "./case-card";
-import { ExperienceCaseNavigation, ExperienceRelatedCases, ExperienceReturnLink } from "./case-navigation";
+import { toExperienceCard } from "./case-card";
+import { ExperienceCaseNavigation, ExperienceReturnLink } from "./case-navigation";
 import { ExperienceGallery, type ExperienceGalleryImage } from "./gallery";
 import styles from "./experience.module.css";
 
@@ -65,10 +65,6 @@ export function ExperienceCasePage({ item, locale }: { item: ExperienceCase; loc
   const group = experienceGroupFor(item.id);
   const cards = experienceCases.map((entry) => toExperienceCard(entry, locale));
   const dossier = ["diesel", "propulsion", "buildings", "urban", "highway"].includes(item.id);
-  const related = item.related.flatMap((id) => {
-    const candidate = experienceCases.find((entry) => entry.id === id);
-    return candidate ? [candidate] : [];
-  });
   return <article className={`${styles.page} ${styles.detailPage} ${homeFontClassName}`}>
     <header className={styles.detailHero}><div className="container">
       <div className={styles.breadcrumbs}><Breadcrumbs locale={locale} section="experience" current={title} /></div>
@@ -103,9 +99,6 @@ export function ExperienceCasePage({ item, locale }: { item: ExperienceCase; loc
       </section>}
       {item.images.length > 0 && <section className={styles.gallerySection} aria-labelledby="experience-gallery-title"><div className={styles.sectionHeading}><h2 id="experience-gallery-title">{c.gallery}</h2><p>{c.galleryIntro}</p></div><ExperienceGallery images={galleryImages(item.images, locale)} title={title} locale={locale} /></section>}
       <Suspense fallback={null}><ExperienceCaseNavigation id={item.id} items={cards} locale={locale} /></Suspense>
-      {related.length > 0 && <section className={styles.related} aria-labelledby="experience-related-title"><div className={styles.sectionHeading}><h2 id="experience-related-title">{c.related}</h2><Suspense fallback={<Link className={styles.inlineLink} href={experienceHref(locale)}>{c.back}<ArrowUpRight size={17} aria-hidden="true" /></Link>}><ExperienceReturnLink id={item.id} items={cards} locale={locale} /></Suspense></div>
-        <Suspense fallback={<div className={styles.caseGrid}>{related.map((entry) => <ExperienceCard key={entry.id} item={toExperienceCard(entry, locale)} labels={c} />)}</div>}><ExperienceRelatedCases id={item.id} items={related.map((entry) => toExperienceCard(entry, locale))} locale={locale} /></Suspense>
-      </section>}
       <aside className={styles.editorialNote}><FileText size={23} strokeWidth={1.5} aria-hidden="true" /><div><h2>{c.noteTitle}</h2><p>{c.note}</p></div></aside>
       <ExperienceEnquiry locale={locale} />
     </div>

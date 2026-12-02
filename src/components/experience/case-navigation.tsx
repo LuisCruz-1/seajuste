@@ -7,7 +7,7 @@ import { catalogueReturnId, catalogueSearch, filterExperienceItems, isHistorical
 import { experienceCopy } from "@/lib/experience/copy";
 import { experienceHref, type ExperienceId } from "@/lib/experience/routes";
 import type { Locale } from "@/lib/i18n";
-import { ExperienceCard, type ExperienceCardData } from "./case-card";
+import type { ExperienceCardData } from "./case-card";
 import styles from "./experience.module.css";
 
 function useCatalogueNavigation(id: ExperienceId, items: ExperienceCardData[]) {
@@ -39,13 +39,4 @@ export function ExperienceCaseNavigation({ id, items, locale }: { id: Experience
       ? <Link href={`${next.href}?${search}`} rel="next"><span><small>{c.nextCase}</small>{next.title}</span><ArrowRight size={20} aria-hidden="true" /></Link>
       : <span className={styles.navigationEnd} aria-disabled="true">{c.nextCase}</span>}
   </nav>;
-}
-
-export function ExperienceRelatedCases({ id, items, locale }: { id: ExperienceId; items: ExperienceCardData[]; locale: Locale }) {
-  const params = useSearchParams();
-  const c = experienceCopy[locale];
-  const state = readCatalogueState(params, isHistoricalExperience(id) ? "historical" : "selected");
-  const from = catalogueReturnId(params) || id;
-  const search = `${catalogueSearch(state)}&from=${from}`;
-  return <div className={styles.caseGrid}>{items.map((item) => <ExperienceCard key={item.id} item={{ ...item, href: `${item.href}?${search}` }} labels={c} />)}</div>;
 }
