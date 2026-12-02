@@ -4,32 +4,39 @@ import { useEffect, useId } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { experienceCopy } from "@/lib/experience/copy";
-import { catalogueReturnId, catalogueSearch, defaultCatalogueState, experienceGroups, filterExperienceItems, isHistoricalExperience, readCatalogueState, type ExperienceCatalogueState, type ExperienceCollection, type ExperienceGroup } from "@/lib/experience/catalogue";
+import {
+  catalogueReturnId,
+  catalogueSearch,
+  catalogueShownCount,
+  defaultCatalogueState,
+  experienceGroups,
+  experiencePageSize,
+  filterExperienceItems,
+  readCatalogueState,
+  type ExperienceCatalogueState,
+  type ExperienceGroup,
+} from "@/lib/experience/catalogue";
 import { t, type Locale } from "@/lib/i18n";
 import type { ExperienceEquipment, ExperienceKind, ExperienceSpecialty } from "@/lib/experience/types";
 import { ExperienceCard, type ExperienceCardData } from "./case-card";
 import { rememberCataloguePosition, restoreCataloguePosition } from "./navigation-state";
 import styles from "./experience.module.css";
 
-export function ExperienceResults({ items, locale, state = defaultCatalogueState, onNavigate }: {
+export function ExperienceResults({ items, locale, state }: {
   items: ExperienceCardData[];
   locale: Locale;
   state?: ExperienceCatalogueState;
-  onNavigate?: () => void;
 }) {
   const c = experienceCopy[locale];
-  const filtered = filterExperienceItems(items, state);
-  const search = catalogueSearch(state);
-  return <div className={styles.groupedResults}>
-    {experienceGroups.map((group) => {
-      const records = filtered.filter((item) => (group.cases as readonly string[]).includes(item.id));
-      if (records.length === 0) return null;
-      return <section className={styles.caseGroup} key={group.id} aria-labelledby={`experience-group-${group.id}`}>
-        <div className={styles.groupHeading}><h3 id={`experience-group-${group.id}`}>{t(group.title, locale)}</h3><span>{records.length} {records.length === 1 ? c.result : c.results}</span></div>
-        <div className={state.collection === "historical" ? styles.historicalList : styles.caseGrid}>
-          {records.map((item) => <ExperienceCard key={item.id} item={{ ...item, href: `${item.href}?${search}&from=${item.id}` }} labels={c} onNavigate={onNavigate} headingAs="h4" />)}
-        </div>
-      </section>;
+  return <div className={styles.caseGrid}>
+    {items.slice(0, state?.shown ?? experiencePageSize).map((item) => {
+      const search = state ? catalogueSearch(state, item.id) : "";
+      return <ExperienceCard
+        key={item.id}
+        item={search ? { ...item, href: `${item.href}?${search}` } : item}
+        labels={c}
+        onNavigate={search ? () => rememberCataloguePosition(locale, search) : undefined}
+      />;
     })}
   </div>;
 }
@@ -38,20 +45,20 @@ export function ExperienceBrowser({ items, locale }: { items: ExperienceCardData
   const id = useId();
   const c = experienceCopy[locale];
   const params = useSearchParams();
-  const state = readCatalogueState(params);
-  const search = catalogueSearch(state);
-  const from = catalogueReturnId(params);
-  const filtered = filterExperienceItems(items, state);
-  const collections: ExperienceCollection[] = ["selected", "historical"];
-  const collectionItems = items.filter((item) => isHistoricalExperience(item.id) === (state.collection === "historical"));
-  const otherCollection = state.collection === "selected" ? "historical" : "selected";
-  const otherCount = filterExperienceItems(items, { ...state, collection: otherCollection }).length;
+  const urlState = readCatalogueState(params);
+  const filtered = filterExperienceItems(items, urlState);
+  const requestedOrigin = catalogueReturnId(params);
+  const originIndex = filtered.findIndex((item) => item.id === requestedOrigin);
+  const from = filtered[originIndex]?.id;
+  const shown = catalogueShownCount(urlState.shown, originIndex, filtered.length);
+  const state = { ...urlState, shown };
+  const search = catalogueSearch(state, from);
   const hasFilters = state.group !== "all" || state.specialty !== "all" || state.equipment !== "all" || state.kind !== "all" || state.query.length > 0;
 
   useEffect(() => {
     if (!from) return;
     const frame = requestAnimationFrame(() => {
-      if (!restoreCataloguePosition(locale, readCatalogueState(new URLSearchParams(search)))) {
+      if (!restoreCataloguePosition(locale, search)) {
         document.getElementById(`experience-case-${from}`)?.scrollIntoView({ block: "start" });
       }
     });
@@ -59,16 +66,20 @@ export function ExperienceBrowser({ items, locale }: { items: ExperienceCardData
   }, [from, locale, search]);
 
   function update(changes: Partial<ExperienceCatalogueState>) {
-    const next = { ...state, ...changes };
-    window.history.replaceState(null, "", `${window.location.pathname}?${catalogueSearch(next)}#intervenciones`);
+    const nextSearch = catalogueSearch({ ...state, shown: experiencePageSize, ...changes });
+    const query = nextSearch ? `?${nextSearch}` : "";
+    window.history.replaceState(null, "", `${window.location.pathname}${query}#intervenciones`);
   }
 
   return <div className={styles.browser}>
-    <div className={styles.collectionTabs} role="group" aria-label={c.archiveTitle}>
-      {collections.map((collection) => <button key={collection} type="button" aria-pressed={state.collection === collection} aria-controls={`${id}-results`} onClick={() => update({ collection, group: "all" })}>{c[collection]}<span>{items.filter((item) => isHistoricalExperience(item.id) === (collection === "historical")).length}</span></button>)}
-      <p>{items.length} {c.totalRecords}</p>
+    <div className={styles.specialties} role="group" aria-label={c.specialty}>
+      <button type="button" aria-pressed={state.specialty === "all"} aria-controls={`${id}-results`} onClick={() => update({ specialty: "all" })}>{c.all}<span>{items.length}</span></button>
+      {(Object.keys(c.specialties) as ExperienceSpecialty[]).map((specialty) => (
+        <button type="button" key={specialty} aria-pressed={state.specialty === specialty} aria-controls={`${id}-results`} onClick={() => update({ specialty })}>
+          {c.specialties[specialty]}<span>{items.filter((item) => item.specialties.includes(specialty)).length}</span>
+        </button>
+      ))}
     </div>
-    {state.collection === "historical" && <p className={styles.historicalIntro}>{c.historicalIntro}</p>}
     <div className={styles.filters}>
       <div className={styles.searchControl}>
         <label htmlFor={`${id}-query`}>{c.search}</label>
@@ -78,14 +89,10 @@ export function ExperienceBrowser({ items, locale }: { items: ExperienceCardData
         <label htmlFor={`${id}-group`}>{c.groupLabel}</label>
         <select id={`${id}-group`} value={state.group} onChange={(event) => update({ group: event.target.value as ExperienceGroup | "all" })} aria-controls={`${id}-results`}>
           <option value="all">{c.allGroups}</option>
-          {experienceGroups.map((group) => <option key={group.id} value={group.id}>{t(group.title, locale)} ({collectionItems.filter((item) => (group.cases as readonly string[]).includes(item.id)).length})</option>)}
-        </select>
-      </div>
-      <div className={styles.selectControl}>
-        <label htmlFor={`${id}-specialty`}>{c.specialty}</label>
-        <select id={`${id}-specialty`} value={state.specialty} onChange={(event) => update({ specialty: event.target.value as ExperienceSpecialty | "all" })} aria-controls={`${id}-results`}>
-          <option value="all">{c.all}</option>
-          {(Object.keys(c.specialties) as ExperienceSpecialty[]).map((key) => <option key={key} value={key}>{c.specialties[key]}</option>)}
+          {experienceGroups.map((group) => {
+            const count = group.cases.filter((caseId) => items.some((item) => item.id === caseId)).length;
+            return <option key={group.id} value={group.id}>{t(group.title, locale)} ({count})</option>;
+          })}
         </select>
       </div>
       <div className={styles.selectControl}>
@@ -104,15 +111,18 @@ export function ExperienceBrowser({ items, locale }: { items: ExperienceCardData
       </div>
     </div>
     <div className={styles.browserStatus}>
-      <p role="status" aria-live="polite" aria-atomic="true">{filtered.length} {filtered.length === 1 ? c.result : c.results} · {c[state.collection]}</p>
-      {hasFilters && <button type="button" onClick={() => update({ ...defaultCatalogueState, collection: state.collection })}><X size={16} aria-hidden="true" />{c.clear}</button>}
+      <p role="status" aria-live="polite" aria-atomic="true">{filtered.length} {filtered.length === 1 ? c.result : c.results}</p>
+      {hasFilters && <button type="button" onClick={() => update(defaultCatalogueState)}><X size={16} aria-hidden="true" />{c.clear}</button>}
     </div>
     <div id={`${id}-results`}>
       {filtered.length > 0
-        ? <ExperienceResults items={items} locale={locale} state={state} onNavigate={() => rememberCataloguePosition(locale, state)} />
-        : <div className={styles.empty}><Search size={30} strokeWidth={1.4} aria-hidden="true" /><p>{c.empty}</p>
-          {otherCount > 0 && <button type="button" className={styles.secondaryAction} onClick={() => update({ collection: otherCollection })}>{c[otherCollection]} ({otherCount})</button>}
-          <button type="button" className={styles.secondaryAction} onClick={() => update({ ...defaultCatalogueState, collection: state.collection })}>{c.clear}</button></div>}
+        ? <ExperienceResults items={filtered} locale={locale} state={state} />
+        : <div className={styles.empty}><Search size={30} strokeWidth={1.4} aria-hidden="true" /><p>{c.empty}</p><button type="button" className={styles.secondaryAction} onClick={() => update(defaultCatalogueState)}>{c.clear}</button></div>}
     </div>
+    {shown < filtered.length && <div className={styles.more}>
+      <button type="button" className={styles.secondaryAction} onClick={() => update({ shown: Math.min(shown + experiencePageSize, filtered.length) })} aria-controls={`${id}-results`}>
+        {c.more}<span>{shown} / {filtered.length}</span>
+      </button>
+    </div>}
   </div>;
 }

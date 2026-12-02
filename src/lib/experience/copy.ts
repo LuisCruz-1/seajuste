@@ -9,21 +9,12 @@ type ExperienceCopy = {
   heroReference: string;
   archiveTitle: string;
   archiveIntro: string;
-  selected: string;
-  historical: string;
-  historicalIntro: string;
-  historicalContext: string;
   groupLabel: string;
   allGroups: string;
-  featured: string;
-  totalRecords: string;
-  loading: string;
   previousCase: string;
   nextCase: string;
   caseNavigation: string;
-  recordView: string;
   dossier: string;
-  historicalNote: string;
   all: string;
   specialty: string;
   equipmentLabel: string;
@@ -62,7 +53,6 @@ type ExperienceCopy = {
   showLess: string;
   documentation: string;
   openDocument: string;
-  related: string;
   enquiryTitle: string;
   enquiryText: string;
   contact: string;
@@ -80,25 +70,16 @@ export const experienceCopy: Record<Locale, ExperienceCopy> = {
     intro: "Casos de generación eléctrica, maquinaria, carga e infraestructura. Explore el contexto de cada intervención, su alcance técnico y el registro que la respalda.",
     browse: "Explorar intervenciones",
     heroReference: "Del equipo al detalle",
-    archiveTitle: "Intervenciones por especialidad",
-    archiveIntro: "Explore los reclamos, surveys y evaluaciones técnicas por especialidad. Cada intervención tiene una sola ficha; lucro cesante y las demás áreas de trabajo se consultan como etiquetas transversales.",
-    selected: "Casos e inspecciones",
-    historical: "Archivo histórico",
-    historicalIntro: "Referencias del archivo profesional, organizadas por equipo y encargo. Se presentan de forma resumida, separadas de los casos e inspecciones desarrollados.",
-    historicalContext: "Referencia histórica",
-    groupLabel: "Especialidad técnica",
-    allGroups: "Todas las especialidades",
-    featured: "Caso destacado",
-    totalRecords: "fichas en el catálogo",
-    loading: "Cargando intervenciones…",
+    archiveTitle: "Intervenciones y registros técnicos",
+    archiveIntro: "Explore reclamos, surveys y evaluaciones técnicas ordenados por sector. Use el buscador y los filtros para encontrar la intervención que le interesa.",
+    groupLabel: "Sector",
+    allGroups: "Todos los sectores",
     previousCase: "Intervención anterior",
     nextCase: "Siguiente intervención",
     caseNavigation: "Continuar explorando",
-    recordView: "Consultar referencia",
     dossier: "Dossier técnico",
-    historicalNote: "Esta referencia forma parte del archivo histórico. La síntesis recoge la identificación y el alcance descritos en sus fuentes.",
     all: "Todas",
-    specialty: "Área de trabajo transversal",
+    specialty: "Filtrar por área de trabajo",
     equipmentLabel: "Equipo o instalación",
     kindLabel: "Tipo de intervención",
     allEquipment: "Todos los equipos",
@@ -135,12 +116,11 @@ export const experienceCopy: Record<Locale, ExperienceCopy> = {
     showLess: "Mostrar menos",
     documentation: "Soporte documental",
     openDocument: "Abrir extracto en PDF",
-    related: "Intervenciones relacionadas",
     enquiryTitle: "¿En qué podemos ayudarle?",
     enquiryText: "Cuéntenos el motivo de su consulta o necesidad. Estamos disponibles para conocer su requerimiento y evaluar la mejor manera de atenderlo.",
     contact: "Contáctenos",
     noteTitle: "Acerca de las intervenciones",
-    note: "El catálogo distingue reclamos, surveys, evaluaciones técnicas y dossiers de varios equipos. Las referencias históricas se consultan por separado y el número de fichas no equivale al de siniestros independientes. Las imágenes de instalación o mantenimiento se identifican en sus pies. Los importes son referencias históricas del brochure y no garantizan resultados futuros.",
+    note: "El catálogo reúne reclamos, surveys, evaluaciones técnicas y dossiers de varios equipos. El número de fichas no equivale al de siniestros independientes. Las imágenes de instalación o mantenimiento se identifican en sus pies. Los importes son referencias históricas del brochure y no garantizan resultados futuros.",
     specialties: {
       energy: "Energía y generación",
       engineering: "Ingeniería especializada aplicada en reclamos & siniestros",
@@ -167,25 +147,16 @@ export const experienceCopy: Record<Locale, ExperienceCopy> = {
     intro: "Power generation, machinery, cargo and infrastructure assignments. Explore the context of each intervention, its technical scope and the supporting record.",
     browse: "Explore assignments",
     heroReference: "From equipment to detail",
-    archiveTitle: "Assignments by specialty",
-    archiveIntro: "Explore claims, surveys and technical assessments by specialty. Each assignment has a single profile; business interruption and other areas of work are cross-cutting tags.",
-    selected: "Cases and surveys",
-    historical: "Historical archive",
-    historicalIntro: "Professional archive references, organised by equipment and assignment. These concise records are presented separately from the developed cases and surveys.",
-    historicalContext: "Historical reference",
-    groupLabel: "Technical specialty",
-    allGroups: "All specialties",
-    featured: "Featured case",
-    totalRecords: "profiles in the catalogue",
-    loading: "Loading assignments…",
+    archiveTitle: "Assignments and technical records",
+    archiveIntro: "Browse claims, surveys and technical assessments grouped by sector. Use the search and filters to find an assignment.",
+    groupLabel: "Sector",
+    allGroups: "All sectors",
     previousCase: "Previous assignment",
     nextCase: "Next assignment",
     caseNavigation: "Continue exploring",
-    recordView: "View reference",
     dossier: "Technical dossier",
-    historicalNote: "This reference belongs to the historical archive. The summary reflects the identification and scope described in its sources.",
     all: "All",
-    specialty: "Cross-cutting area of work",
+    specialty: "Filter by area of work",
     equipmentLabel: "Equipment or installation",
     kindLabel: "Assignment type",
     allEquipment: "All equipment",
@@ -222,12 +193,11 @@ export const experienceCopy: Record<Locale, ExperienceCopy> = {
     showLess: "Show fewer",
     documentation: "Supporting documentation",
     openDocument: "Open PDF excerpt",
-    related: "Related assignments",
     enquiryTitle: "How can we help you?",
     enquiryText: "Tell us about your enquiry or what you need. We are available to understand your requirements and assess the best way to assist you.",
     contact: "Contact us",
     noteTitle: "About the assignments",
-    note: "The catalogue distinguishes claims, surveys, technical assessments and dossiers covering several items of equipment. Historical references are presented separately, and the profile count is not a count of independent losses. Installation and maintenance images are identified in their captions. Amounts are historical brochure references and do not guarantee future outcomes.",
+    note: "The catalogue includes claims, surveys, technical assessments and dossiers covering several items of equipment. The number of profiles does not correspond to the number of independent losses. Installation and maintenance images are identified in their captions. Amounts are historical brochure references and do not guarantee future outcomes.",
     specialties: {
       energy: "Energy and power",
       engineering: "Specialised engineering applied to claims & losses",
