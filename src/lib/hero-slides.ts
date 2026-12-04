@@ -14,7 +14,7 @@ export type HeroSlide = {
   highlights?: string[];
   closing?: string;
   resultsLabel?: string;
-  services?: { label: string; detail: DetailId }[];
+  services?: { title: string; subtitle: Localized; description: Localized; detail: DetailId }[];
   consultation?: { title: string; paragraphs: string[] };
 };
 
@@ -105,6 +105,33 @@ const interventionSlides: Record<Locale, HeroSlide> = {
   },
 };
 
+const featuredServices: NonNullable<HeroSlide["services"]> = [
+  {
+    detail: "engineering",
+    title: "ENGINEERING FOR COMPLEX CLAIMS",
+    subtitle: text("Ingeniería aplicada a siniestros complejos", "Applied engineering for complex losses"),
+    description: text("Peritaje técnico-legal · Ingeniería forense · Causa raíz", "Technical and legal assessment · Forensic engineering · Root cause analysis"),
+  },
+  {
+    detail: "energy",
+    title: "ENERGY & INDUSTRIAL LOSS ADJUSTING",
+    subtitle: text("Ajuste de siniestros del sector energético & industrial", "Loss adjusting for the energy and industrial sectors"),
+    description: text("Generación · Transmisión · Distribución", "Generation · Transmission · Distribution"),
+  },
+  {
+    detail: "marine",
+    title: "MARINE HULL & MACHINERY / PROJECT CARGO",
+    subtitle: text("Casco y maquinaria naval · Carga marítima y de proyectos", "Vessel hull and machinery · Marine and project cargo"),
+    description: text("Peritaje · Ajuste de siniestros · Inspecciones especializadas", "Surveys · Loss adjusting · Specialist inspections"),
+  },
+  {
+    detail: "interruption",
+    title: "BUSINESS INTERRUPTION",
+    subtitle: text("Interrupción de negocios y lucro cesante", "Business interruption and loss of profits"),
+    description: text("Evaluación y cuantificación de pérdidas económicas", "Assessment and quantification of financial losses"),
+  },
+];
+
 export const heroSlides: Record<Locale, HeroSlide[]> = {
   es: [
     {
@@ -119,12 +146,7 @@ export const heroSlides: Record<Locale, HeroSlide[]> = {
       topic: "SERVICIOS RELEVANTES",
       title: "Servicios relevantes",
       statement: "SURVEY\nRECLAMOS & SINIESTROS\nALTA COMPLEJIDAD",
-      services: [
-        { label: "Engineering for complex claims", detail: "engineering" },
-        { label: "Energy & power loss adjusting", detail: "energy" },
-        { label: "Marine: hull & machinery · cargo", detail: "marine" },
-        { label: "Business interruption | Lucro cesante", detail: "interruption" },
-      ],
+      services: featuredServices,
       showContact: true,
     },
     interventionSlides.es,
@@ -154,12 +176,7 @@ export const heroSlides: Record<Locale, HeroSlide[]> = {
       topic: "KEY SERVICES",
       title: "Key services",
       statement: "SURVEY\nCLAIMS & LOSSES\nHIGH COMPLEXITY",
-      services: [
-        { label: "Engineering for complex claims", detail: "engineering" },
-        { label: "Energy & power loss adjusting", detail: "energy" },
-        { label: "Marine: hull & machinery · cargo", detail: "marine" },
-        { label: "Business interruption", detail: "interruption" },
-      ],
+      services: featuredServices,
       showContact: true,
     },
     interventionSlides.en,

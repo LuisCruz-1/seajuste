@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Pause, Play } from "lucide-react";
-import { formatMoney, href, type Locale } from "@/lib/i18n";
+import { formatMoney, href, t, type Locale } from "@/lib/i18n";
 import { heroCoverageOrder, type HeroInterventionCase, type HeroSettlementSummary, type HeroSlide } from "@/lib/hero-slides";
 import { homeFontClassName } from "@/lib/home-fonts";
 import { HeroBrandVisual } from "./hero-brand-visuals";
@@ -143,7 +143,21 @@ export function HomeHero({ locale, slides, insuranceClasses, settlementSummary, 
                   </> : <>
                     <Heading className="hero-slide-title">{slide.title}</Heading>
                     {slide.accent && <p className="hero-primary-statement">{slide.accent}</p>}
-                    {slide.services && <ul className="hero-service-list">{slide.services.map(({ label, detail }) => <li key={detail}><Link href={href(locale, "services", detail)}><span>{label}</span><ArrowUpRight size={16} aria-hidden="true" /></Link></li>)}</ul>}
+                    {slide.services && <ol className="hero-service-list" role="list">
+                      {slide.services.map(({ title, subtitle, description, detail }, serviceIndex) => (
+                        <li key={detail}>
+                          <Link href={href(locale, "services", detail)}>
+                            <span className="hero-service-number" aria-hidden="true">{String(serviceIndex + 1).padStart(2, "0")}</span>
+                            <div className="hero-service-copy">
+                              <h3 className="hero-service-title" lang="en">{title}</h3>
+                              <p className="hero-service-subtitle">{t(subtitle, locale)}</p>
+                              <p className="hero-service-description">{t(description, locale)}</p>
+                            </div>
+                            <ArrowUpRight size={16} aria-hidden="true" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>}
                   </>}
                   {(slide.visual === "trust" || slide.visual === "intervention" || slide.statement || slide.showContact) && <div className="hero-conversion">
                     {slide.visual === "intervention" && <Link className="button hero-consult-action hero-intervention-action" href={`${href(locale, "contact")}#consulta`}>{es ? "Contáctenos" : "Contact us"}<ArrowUpRight size={17} aria-hidden="true" /></Link>}
